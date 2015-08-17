@@ -113,7 +113,13 @@ At the top level, every node is either a keyword or a task name. Currently the o
 
   * ccsdtq
 
-    These tasks perform an iterative coupled cluster (CC) calculation and take an input sub-tree of the form:
+  * lambdaccsd
+
+  * lambdaccsdt
+
+  * lambdaccsdtq
+
+    These tasks perform an iterative coupled cluster (CC) calculation or solve the CC Lambda equations and take an input sub-tree of the form:
 
         {
             [convergence tol=1e-9],
@@ -139,3 +145,27 @@ At the top level, every node is either a keyword or a task name. Currently the o
   * ccsdt(q)_l
 
     These tasks calculate non-iterative corrections to the HF or CC energy and do not take any options.
+
+  * localtda
+  
+  * elementaltda (requires Elemental)
+
+    These tasks compute the TDA (CIS) excitation energies and do not take any options.
+
+  * eomeeccsd
+
+    This task compute one or more excited states using the EOMEE-CCSD method. Guesses are taken from TDA. The option sub-tree is:
+
+        {
+            [multiroot yesno=no],
+            [nroot num=0],
+            [ntriplet num=0],
+            [convergence tol=1e-9],
+            [max_iterations num=150],
+            [davidson
+            {
+                [order size=10],
+                [num_reduce num=3], #reduce the subspace by this amount when full
+                [compaction discrete|continuous=discrete]
+            }]
+        }
